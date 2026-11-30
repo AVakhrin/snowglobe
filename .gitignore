@@ -41,6 +41,7 @@ local.properties
 .captures/
 .externalNativeBuild/
 .cxx/
+*.hprof
 
 # Keystore / signing files (NEVER commit keys!)
 *.jks
