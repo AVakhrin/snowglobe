@@ -58,8 +58,8 @@ class SettingsActivity : Activity() {
         }
 
         val title = TextView(this).apply {
-            text = "Snow Over All Windows"
-            textSize = 22f
+            text = "SnowGlobe"
+            textSize = 26f
             gravity = Gravity.CENTER
             setPadding(0, 0, 0, 48)
         }

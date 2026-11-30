@@ -33,7 +33,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="Snow Overlay"
+        android:label="@string/app_name"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
         <!-- Transparent snow overlay service on top of all windows -->
@@ -51,7 +51,7 @@
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
-            android:label="Snow Over Screen"
+            android:label="@string/app_name"
             android:process=":settings">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
