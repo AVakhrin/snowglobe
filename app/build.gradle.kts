@@ -33,7 +33,7 @@ android {
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "keepRules/rules.keep"
+                "src/main/keepRules/rules.keep"
             )
             signingConfig = signingConfigs.getByName("release")
         }

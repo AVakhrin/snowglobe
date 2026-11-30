@@ -24,6 +24,8 @@
 
 package com.playtomind.snowglobe
 
+
+import android.R
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -36,6 +38,7 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.graphics.PixelFormat
 import android.graphics.SurfaceTexture
+import android.graphics.drawable.Icon
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -293,8 +296,14 @@ class SnowOverlayService : Service(), TextureView.SurfaceTextureListener,
         val notification = builder
             .setContentTitle("Snow Globe Active")
             .setContentText("Shake phone for snowfall")
-            .setSmallIcon(R.drawable.ic_menu_compass)
-            .addAction(Notification.Action.Builder(null, "Stop", stopPending).build())
+            .setSmallIcon(R.drawable.ic_dialog_info)
+            .addAction(
+                Notification.Action.Builder(
+                    Icon.createWithResource(this, R.drawable.ic_menu_close_clear_cancel),
+                    "Stop",
+                    stopPending
+                ).build()
+            )
             .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(NOTIF_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
