@@ -1,0 +1,49 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc.)
+local.properties
+
+# IDE specific files
+.idea/
+.DS_Store
+*.iml
+.classpath
+.project
+.settings/
+
+# JetBrains IDE specific
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/compiler.xml
+.idea/jarRepositories.xml
+
+# Profiler, captures & native builds
+.captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystore / signing files (NEVER commit keys!)
+*.jks
+*.keystore
+key/
+*.key
