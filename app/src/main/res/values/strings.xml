@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">SnowGlobe</string>
+    <string name="accessibility_service_description">SnowGlobe transparent overlay service for rendering falling snow over all apps</string>
 </resources>
