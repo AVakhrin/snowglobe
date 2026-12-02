@@ -192,7 +192,7 @@ class SnowOverlayService : Service(), TextureView.SurfaceTextureListener,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            alpha = 0.79f
+            alpha = 0.0f
         }
 
         windowManager.addView(tv, params)
