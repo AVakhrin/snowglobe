@@ -158,11 +158,24 @@ class SnowOverlayService : Service(), TextureView.SurfaceTextureListener,
 
     private fun setupOverlayView() {
         val tv = object : TextureView(this) {
+            private var isAttached = false
+
+            override fun onAttachedToWindow() {
+                super.onAttachedToWindow()
+                isAttached = true
+            }
+
+            override fun onDetachedFromWindow() {
+                super.onDetachedFromWindow()
+                isAttached = false
+            }
+
             override fun onWindowVisibilityChanged(visibility: Int) {
                 super.onWindowVisibilityChanged(visibility)
+                if (!isAttached) return
                 if (visibility == VISIBLE && isScreenOn) {
                     registerSensor()
-                    renderSingleFrame()
+                    startLoop()
                 } else {
                     stopLoop()
                     sensorManager.unregisterListener(this@SnowOverlayService)
