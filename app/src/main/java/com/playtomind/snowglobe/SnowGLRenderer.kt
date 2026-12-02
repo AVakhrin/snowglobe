@@ -129,7 +129,7 @@ class SnowGLRenderer {
             vec4 tex = texture2D(uAtlas, uv);
             if (tex.a < 0.03) discard;
 
-            gl_FragColor = vec4(tex.rgb, tex.a * vAlpha);
+            gl_FragColor = vec4(0.96, 0.98, 1.0, tex.a * vAlpha);
         }
     """.trimIndent()
 
@@ -204,7 +204,7 @@ class SnowGLRenderer {
     private fun uploadSnowflakeAtlas() {
         val atlasSize = 512
         val cell = atlasSize / 4
-        val bmp = Bitmap.createBitmap(atlasSize, atlasSize, Bitmap.Config.ARGB_8888)
+        val bmp = Bitmap.createBitmap(atlasSize, atlasSize, Bitmap.Config.ALPHA_8)
         val canvas = Canvas(bmp)
 
         val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

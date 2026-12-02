@@ -24,8 +24,8 @@
 
 package com.playtomind.snowglobe
 
-
 import android.R
+import android.view.View
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -157,7 +157,18 @@ class SnowOverlayService : Service(), TextureView.SurfaceTextureListener,
     }
 
     private fun setupOverlayView() {
-        val tv = TextureView(this).apply {
+        val tv = object : TextureView(this) {
+            override fun onWindowVisibilityChanged(visibility: Int) {
+                super.onWindowVisibilityChanged(visibility)
+                if (visibility == VISIBLE && isScreenOn) {
+                    registerSensor()
+                    renderSingleFrame()
+                } else {
+                    stopLoop()
+                    sensorManager.unregisterListener(this@SnowOverlayService)
+                }
+            }
+        }.apply {
             isOpaque = false
             surfaceTextureListener = this@SnowOverlayService
         }
@@ -181,6 +192,7 @@ class SnowOverlayService : Service(), TextureView.SurfaceTextureListener,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
+            alpha = 0.79f
         }
 
         windowManager.addView(tv, params)
@@ -250,10 +262,17 @@ class SnowOverlayService : Service(), TextureView.SurfaceTextureListener,
     }
 
     private fun registerSensor() {
-        linearAccelSensor?.let {
-            sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_UI)
+        linearAccelSensor?.let { sensor ->
+            // Накапливаем события в аппаратном FIFO-буфере Sensor Hub до 250 мс (4 пробуждения CPU/сек вместо 16)
+            sensorManager.registerListener(
+                this,
+                sensor,
+                SensorManager.SENSOR_DELAY_UI,
+                250_000
+            )
         }
     }
+
 
     override fun onSensorChanged(event: SensorEvent) {
         if (event.sensor.type != Sensor.TYPE_LINEAR_ACCELERATION) return
